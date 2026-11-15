@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VocabUnits1-3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coral:#f74f45; --coral-deep:#b13831; --coral-soft:#fcc3b7;
+    --ink:#241a16; --ink-soft:#6b5850;
+    --cream:#fff6e9; --sand:#feecd1; --sand-line:#fce0b6;
+    --gold:#f7a526; --good:#2f9e5b; --good-soft:#d9f2e3;
+    --bad:#d64545; --bad-soft:#fbdcd9;
+    --shadow:0 20px 44px -18px rgba(36,26,22,.28);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:'Figtree',system-ui,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh}
+  h1,h2,h3{font-family:'Fredoka','Figtree',sans-serif;font-weight:600;margin:0;line-height:1.1}
+  button,input{font-family:inherit}
+  .app{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+  .brand{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--coral-deep);font-weight:700}
+  .card{background:#fff;border:2px solid var(--sand-line);border-radius:24px;padding:28px;box-shadow:var(--shadow);margin-top:18px}
+  h1{font-size:38px;margin-top:6px}
+  .sub{color:var(--ink-soft);margin:10px 0 0;line-height:1.5}
+  .label{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);margin:22px 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:2px solid var(--sand-line);background:var(--cream);border-radius:999px;padding:10px 16px;font-weight:600;font-size:15px;cursor:pointer;color:var(--ink)}
+  .chip.on{background:var(--coral);border-color:var(--coral);color:#fff}
+  .chip small{opacity:.75;font-weight:500}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:16px;padding:15px 24px;font-size:17px;font-weight:700;cursor:pointer;background:var(--coral);color:#fff;box-shadow:0 6px 0 var(--coral-deep);transition:transform .08s}
+  .btn:active{transform:translateY(3px);box-shadow:0 3px 0 var(--coral-deep)}
+  .btn.ghost{background:var(--sand);color:var(--ink);box-shadow:0 6px 0 var(--sand-line)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .hidden{display:none!important}
+  .top{display:flex;justify-content:space-between;align-items:center;font-weight:600;color:var(--ink-soft);font-size:14px}
+  .bar{height:10px;background:var(--sand);border-radius:99px;overflow:hidden;margin-top:10px}
+  .bar>i{display:block;height:100%;background:var(--coral);width:0;transition:width .3s}
+  .q-hint{color:var(--ink-soft);font-size:15px;margin-top:26px;text-align:center}
+  .q-word{font-family:'Fredoka';font-size:40px;text-align:center;margin:10px 0 24px;word-break:break-word}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:520px){.opts{grid-template-columns:1fr}.q-word{font-size:32px}h1{font-size:30px}}
+  .opt{border:2px solid var(--sand-line);background:var(--cream);border-radius:16px;padding:16px;font-size:18px;font-weight:600;cursor:pointer;color:var(--ink);text-align:center}
+  .opt:hover:not(:disabled){border-color:var(--coral-soft)}
+  .opt.right{background:var(--good-soft);border-color:var(--good);color:#1d6b3c}
+  .opt.wrong{background:var(--bad-soft);border-color:var(--bad);color:#8f2a2a}
+  .typed{display:flex;gap:10px}
+  .typed input{flex:1;font-size:20px;padding:15px 16px;border-radius:16px;border:2px solid var(--sand-line);background:var(--cream);outline:none;min-width:0}
+  .typed input:focus{border-color:var(--coral)}
+  .accents{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;justify-content:center}
+  .accents button{border:2px solid var(--sand-line);background:#fff;border-radius:10px;padding:6px 12px;font-size:17px;cursor:pointer}
+  .feedback{margin-top:18px;padding:14px 16px;border-radius:14px;font-weight:600;line-height:1.45}
+  .feedback.ok{background:var(--good-soft);color:#1d6b3c}
+  .feedback.no{background:var(--bad-soft);color:#8f2a2a}
+  .feedback .ans{font-family:'Fredoka';font-size:20px}
+  .score{font-family:'Fredoka';font-size:64px;color:var(--coral);text-align:center;margin:8px 0 0}
+  .center{text-align:center}
+  .miss-list{list-style:none;padding:0;margin:14px 0 0;border:2px solid var(--sand-line);border-radius:16px;overflow:hidden}
+  .miss-list li{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--sand-line);font-size:16px}
+  .miss-list li:nth-child(odd){background:var(--cream)}
+  .miss-list li:last-child{border-bottom:none}
+  .miss-list .en{color:var(--ink-soft)}
+  .miss-list .es{font-weight:700}
+  .miss-list .you{display:block;font-size:13px;color:var(--bad);font-weight:500}
+  .perfect{background:var(--good-soft);color:#1d6b3c;border-radius:16px;padding:18px;text-align:center;font-weight:600;margin-top:14px}
+  .note{font-size:13px;color:var(--ink-soft);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brand">Spanish by Rocío</div>
+
+  <!-- START -->
+  <section id="start">
+    <h1>VocabUnits1-3</h1>
+    <p class="sub" style="margin-top:4px;font-weight:600">English → Spanish · Units 1–3 Review</p>
+    <p class="sub">You see the word in <b>English</b> and you find it in <b>Spanish</b>. At the end you get the list of the words you didn't know, so you can study exactly those.</p>
+    <div class="card">
+      <div class="label" style="margin-top:0">1 · What to practice</div>
+      <div class="chips" id="setChips">
+        <button class="chip on" data-set="all">Everything</button>
+        <button class="chip" data-set="nouns">Nouns <small>(with el / la)</small></button>
+        <button class="chip" data-set="adj">Adjectives &amp; colors</button>
+        <button class="chip" data-set="missed" id="missedChip">My missed words <small id="missedCount"></small></button>
+      </div>
+      <div class="label">2 · How to answer</div>
+      <div class="chips" id="modeChips">
+        <button class="chip on" data-mode="choice">Choose from 4 options</button>
+        <button class="chip" data-mode="type">Type it <small>(harder — real recall)</small></button>
+      </div>
+      <div class="label">3 · How many words</div>
+      <div class="chips" id="lenChips">
+        <button class="chip" data-len="10">10</button>
+        <button class="chip on" data-len="20">20</button>
+        <button class="chip" data-len="40">40</button>
+        <button class="chip" data-len="all">All</button>
+      </div>
+      <div class="row"><button class="btn" id="go">¡Vamos! ▶</button></div>
+      <p class="note" id="startNote"></p>
+    </div>
+  </section>
+
+  <!-- PLAY -->
+  <section id="play" class="hidden">
+    <div class="card">
+      <div class="top"><span id="counter">1 / 20</span><span id="live">✓ 0 · ✗ 0</span></div>
+      <div class="bar"><i id="prog"></i></div>
+      <div class="q-hint" id="qHint">How do you say this in Spanish?</div>
+      <div class="q-word" id="qWord">the dog</div>
+      <div id="choiceBox" class="opts"></div>
+      <div id="typeBox" class="hidden">
+        <div class="typed">
+          <input id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Write it in Spanish…">
+          <button class="btn" id="check">Check</button>
+        </div>
+        <div class="accents" id="accents"></div>
+        <div class="row" style="justify-content:center;margin-top:12px"><button class="btn ghost" id="dontKnow" style="padding:10px 18px;font-size:15px">I don't know</button></div>
+      </div>
+      <div id="fb" class="feedback hidden"></div>
+      <div class="row" style="justify-content:flex-end"><button class="btn hidden" id="next">Next ▶</button></div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section id="end" class="hidden">
+    <div class="card">
+      <h2 class="center">¡Terminado!</h2>
+      <div class="score" id="score">16 / 20</div>
+      <p class="sub center" id="scoreMsg"></p>
+      <div class="label">Words to study</div>
+      <div id="missWrap"></div>
+      <div class="row">
+        <button class="btn" id="retryMissed">Practice only these again</button>
+        <button class="btn ghost" id="again">Back to start</button>
+      </div>
+      <p class="note">Your missed words are saved on this device — choose “My missed words” on the start screen to review them any day. A word leaves the list once you get it right.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ===== Units 1–3 vocabulary (same lists as the "Artículos y Adjetivos" game) ===== */
+var NOUNS = [
+ ["amigo","friend","m"],["banco","bank","m"],["baño","bathroom","m"],["carro","car","m"],["gato","cat","m"],
+ ["hermano","brother","m"],["libro","book","m"],["muchacho","boy","m"],["niño","child","m"],["perro","dog","m"],
+ ["teléfono","telephone","m"],["vino","wine","m"],["animal","animal","m"],["café","coffee","m"],["doctor","doctor","m"],
+ ["hombre","man","m"],["hospital","hospital","m"],["hotel","hotel","m"],["tomate","tomato","m"],["tren","train","m"],
+ ["clima","climate","m"],["día","day","m"],["drama","drama","m"],["idioma","language","m"],["mapa","map","m"],
+ ["planeta","planet","m"],["poema","poem","m"],["problema","problem","m"],["programa","program","m"],["sistema","system","m"],
+ ["amiga","friend","f"],["blusa","blouse","f"],["bolsa","bag","f"],["cama","bed","f"],["casa","house","f"],
+ ["cerveza","beer","f"],["comida","food","f"],["hermana","sister","f"],["iglesia","church","f"],["lámpara","lamp","f"],
+ ["mesa","table","f"],["muchacha","girl","f"],["niña","child","f"],["persona","person","f"],["planta","plant","f"],
+ ["silla","chair","f"],["tienda","store","f"],["ventana","window","f"],["canción","song","f"],["conversación","conversation","f"],
+ ["invitación","invitation","f"],["lección","lesson","f"],["ilusión","illusion","f"],["televisión","television","f"],["ciudad","city","f"],
+ ["verdad","truth","f"],["amistad","friendship","f"],["actitud","attitude","f"],["foto","photograph","f"],["mano","hand","f"],
+ ["radio","radio","f"],["clase","class","f"],["flor","flower","f"],["luz","light","f"],["mujer","woman","f"],
+ ["piel","skin","f"],["suerte","luck","f"],["dormitorio","bedroom","m"],["alfombra","rug","f"],["bolígrafo","ballpoint pen","m"],
+ ["cocina","kitchen","f"],["colección","collection","f"],["comedor","dining room","m"],["cortina","curtain","f"],["cuaderno","notebook","m"],
+ ["espejo","mirror","m"],["estudio","study","m"],["estufa","stove","f"],["gabinete","cabinet","m"],["horno","oven","m"],
+ ["lápiz","pencil","m"],["madera","wood","f"],["nevera","refrigerator","f"],["pared","wall","f"],["patio","yard","m"],
+ ["sala","living room","f"],["sillón","easy chair","m"],["vestíbulo","entryway","m"],["video","video","m"]
+];
+var ADJ = [
+ ["feliz","happy"],["feo","ugly"],["flaco","thin"],["interesante","interesting"],["joven","young"],["maravilloso","wonderful"],
+ ["pequeño","small"],["hermoso","beautiful"],["delgado","slender"],["caro","expensive"],["barato","cheap"],["fantástico","fantastic"],
+ ["inteligente","intelligent"],["grande","big"],["rico","rich"],["frágil","fragile"],["pobre","poor"],["fuerte","strong"],
+ ["gordo","fat"],["simpático","nice"],["sincero","sincere"],["guapo","handsome"],["tacaño","stingy"],["típico","typical"],
+ ["triste","sad"],["horrible","horrible"],["viejo","old"],["agradable","pleasant"],["alegre","cheerful"],["difícil","difficult"],
+ ["estupendo","terrific"],["excelente","excellent"],["débil","weak"],["fácil","easy"],["amarillo","yellow"],["morado","purple"],
+ ["moreno","dark-skinned"],["negro","black"],["rojo","red"],["rosa","pink"],["verde","green"],["naranja","orange"],
+ ["azul","blue"],["blanco","white"],["gris","gray"],["marrón","brown"],["amplio","spacious"],["antiguo","antique"],
+ ["azul marino","navy blue"],["cómodo","comfortable"],["fino","fine"],["grueso","thick"],["limpio","clean"],["privado","private"],
+ ["sencillo","simple"],["todo","all"]
+];
+
+/* Build items. Same English → several Spanish answers are merged (friend = el amigo / la amiga). */
+var ITEMS = [];
+(function(){
+  var byKey = {};
+  NOUNS.forEach(function(n){
+    var key = "n:" + n[1];
+    var es = (n[2]==="m" ? "el " : "la ") + n[0];
+    if(byKey[key]){ byKey[key].answers.push(es); return; }
+    byKey[key] = {id:key, type:"nouns", en:"the " + n[1], answers:[es], word:n[0]};
+    ITEMS.push(byKey[key]);
+  });
+  ADJ.forEach(function(a){
+    var key = "a:" + a[1];
+    byKey[key] = {id:key, type:"adj", en:a[1], answers:[a[0]]};
+    ITEMS.push(byKey[key]);
+  });
+  window.__BY = byKey;
+})();
+var BY = window.__BY;
+
+/* ===== storage (safe) ===== */
+var STORE = "sbr_units13_missed";
+function loadMissed(){ try{ var v = JSON.parse(localStorage.getItem(STORE) || "[]"); return Array.isArray(v) ? v.filter(function(k){return BY[k];}) : []; }catch(e){ return []; } }
+function saveMissed(arr){ try{ localStorage.setItem(STORE, JSON.stringify(arr)); }catch(e){} }
+var missedStore = loadMissed();
+
+/* ===== helpers ===== */
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+function $(id){ return document.getElementById(id); }
+function strip(s){ return s.normalize("NFD").replace(/[̀-ͯ]/g,""); }
+function clean(s){ return s.toLowerCase().trim().replace(/[.!?¡¿,]/g,"").replace(/\s+/g," "); }
+
+/* ===== settings ===== */
+var settings = {set:"all", mode:"choice", len:"20"};
+function bindChips(boxId, attr){
+  $(boxId).addEventListener("click", function(e){
+    var b = e.target.closest(".chip"); if(!b || b.disabled) return;
+    [].forEach.call($(boxId).children, function(c){ c.classList.remove("on"); });
+    b.classList.add("on"); settings[attr] = b.dataset[attr]; refreshStart();
+  });
+}
+bindChips("setChips","set"); bindChips("modeChips","mode"); bindChips("lenChips","len");
+
+function poolFor(set){
+  if(set==="missed") return missedStore.map(function(k){return BY[k];});
+  if(set==="all") return ITEMS.slice();
+  return ITEMS.filter(function(i){ return i.type===set; });
+}
+function refreshStart(){
+  $("missedCount").textContent = missedStore.length ? "("+missedStore.length+")" : "(none yet)";
+  $("missedChip").disabled = !missedStore.length;
+  $("missedChip").style.opacity = missedStore.length ? 1 : .5;
+  if(!missedStore.length && settings.set==="missed"){ settings.set="all"; [].forEach.call($("setChips").children,function(c){c.classList.toggle("on",c.dataset.set==="all");}); }
+  var n = poolFor(settings.set).length;
+  $("startNote").textContent = n + " words in this set." + (settings.mode==="type" ? " Tip: for nouns, write the article too (el / la)." : "");
+}
+refreshStart();
+
+/* ===== game state ===== */
+var Q = [], idx = 0, right = 0, wrong = 0, misses = [], answered = false;
+
+function start(list){
+  Q = list; idx = 0; right = 0; wrong = 0; misses = [];
+  $("start").classList.add("hidden"); $("end").classList.add("hidden"); $("play").classList.remove("hidden");
+  $("choiceBox").classList.toggle("hidden", settings.mode!=="choice");
+  $("typeBox").classList.toggle("hidden", settings.mode!=="type");
+  show();
+}
+$("go").addEventListener("click", function(){
+  var pool = shuffle(poolFor(settings.set));
+  var n = settings.len==="all" ? pool.length : Math.min(pool.length, parseInt(settings.len,10));
+  start(pool.slice(0,n));
+});
+
+function show(){
+  answered = false;
+  var it = Q[idx];
+  $("counter").textContent = (idx+1) + " / " + Q.length;
+  $("live").textContent = "✓ " + right + " · ✗ " + wrong;
+  $("prog").style.width = (idx / Q.length * 100) + "%";
+  $("qWord").textContent = it.en;
+  $("qHint").textContent = it.type==="nouns" ? "How do you say this in Spanish? (with el / la)" : "How do you say this in Spanish?";
+  $("fb").classList.add("hidden"); $("next").classList.add("hidden");
+  if(settings.mode==="choice") buildOptions(it);
+  else { var inp=$("answer"); inp.value=""; inp.disabled=false; $("check").disabled=false; $("dontKnow").disabled=false; setTimeout(function(){inp.focus();},30); }
+}
+
+function buildOptions(it){
+  var same = ITEMS.filter(function(x){ return x.type===it.type && x.id!==it.id; });
+  var correct = it.answers[0];
+  var distract = shuffle(same).slice(0,3).map(function(x){ return x.answers[0]; });
+  var opts = shuffle([correct].concat(distract));
+  var box = $("choiceBox"); box.innerHTML = "";
+  opts.forEach(function(o){
+    var b = document.createElement("button"); b.className="opt"; b.textContent=o;
+    b.addEventListener("click", function(){
+      if(answered) return;
+      var ok = it.answers.indexOf(o) !== -1;
+      [].forEach.call(box.children, function(c){
+        c.disabled = true;
+        if(it.answers.indexOf(c.textContent)!==-1) c.classList.add("right");
+      });
+      if(!ok) b.classList.add("wrong");
+      finish(it, ok, o, "");
+    });
+    box.appendChild(b);
+  });
+}
+
+/* typed answers */
+var ACC = ["á","é","í","ó","ú","ñ"];
+ACC.forEach(function(ch){
+  var b=document.createElement("button"); b.type="button"; b.textContent=ch;
+  b.addEventListener("click", function(){
+    var inp=$("answer"); if(inp.disabled) return;
+    var s=inp.selectionStart||inp.value.length, e=inp.selectionEnd||inp.value.length;
+    inp.value = inp.value.slice(0,s)+ch+inp.value.slice(e); inp.focus(); inp.setSelectionRange(s+1,s+1);
+  });
+  $("accents").appendChild(b);
+});
+
+function judge(it, raw){
+  var a = clean(raw);
+  if(!a) return {ok:false, note:""};
+  for(var i=0;i<it.answers.length;i++){
+    var ans = it.answers[i];
+    if(a===ans) return {ok:true, note:""};
+    if(strip(a)===strip(ans)) return {ok:true, note:"Careful with the accent: <b>"+ans+"</b>"};
+  }
+  if(it.type==="nouns"){
+    for(var j=0;j<it.answers.length;j++){
+      var word = it.answers[j].replace(/^(el|la) /,"");
+      var aw = a.replace(/^(el|la|los|las|un|una) /,"");
+      if(strip(aw)===strip(word)){
+        var hasArt = /^(el|la|los|las|un|una) /.test(a);
+        return {ok:false, note: hasArt ? "Right word, wrong article — remember the gender!" : "Right word! But don't forget the article (el / la)."};
+      }
+    }
+  }
+  return {ok:false, note:""};
+}
+function submitTyped(giveUp){
+  if(answered) return;
+  var it = Q[idx], raw = giveUp ? "" : $("answer").value;
+  if(!giveUp && !raw.trim()){ $("answer").focus(); return; }
+  var r = judge(it, raw);
+  $("answer").disabled = true; $("check").disabled = true; $("dontKnow").disabled = true;
+  finish(it, r.ok, giveUp ? "(I don't know)" : raw.trim(), r.note);
+}
+$("check").addEventListener("click", function(){ submitTyped(false); });
+$("dontKnow").addEventListener("click", function(){ submitTyped(true); });
+$("answer").addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); if(answered) next(); else submitTyped(false); } });
+
+function finish(it, ok, given, note){
+  answered = true;
+  var fb = $("fb"); fb.classList.remove("hidden","ok","no");
+  var all = it.answers.join(" / ");
+  if(ok){
+    right++; fb.classList.add("ok");
+    fb.innerHTML = "¡Muy bien! ✓ <span class='ans'>"+all+"</span>" + (note ? "<br><span style='font-weight:500'>"+note+"</span>" : "");
+    var k = missedStore.indexOf(it.id); if(k!==-1){ missedStore.splice(k,1); saveMissed(missedStore); }
+  } else {
+    wrong++; fb.classList.add("no");
+    fb.innerHTML = (note ? note+"<br>" : "Not quite. ") + "The answer is: <span class='ans'>"+all+"</span>";
+    misses.push({it:it, given:given});
+    if(missedStore.indexOf(it.id)===-1){ missedStore.push(it.id); saveMissed(missedStore); }
+  }
+  $("live").textContent = "✓ " + right + " · ✗ " + wrong;
+  $("next").classList.remove("hidden"); $("next").focus();
+}
+function next(){ idx++; if(idx>=Q.length) end(); else show(); }
+$("next").addEventListener("click", next);
+document.addEventListener("keydown", function(e){ if(e.key==="Enter" && answered && document.activeElement!==$("answer") && !$("play").classList.contains("hidden")){ e.preventDefault(); next(); } });
+
+function end(){
+  $("prog").style.width = "100%";
+  $("play").classList.add("hidden"); $("end").classList.remove("hidden");
+  $("score").textContent = right + " / " + Q.length;
+  var pct = right / Q.length;
+  $("scoreMsg").textContent = pct===1 ? "Perfect! ¡Perfecto! 🎉" : pct>=.8 ? "¡Muy bien! Just a few to review." : pct>=.5 ? "Good work — study the list below and try again." : "These words need some love. Review the list and play again!";
+  var w = $("missWrap");
+  if(!misses.length){
+    w.innerHTML = "<div class='perfect'>You knew every word. ¡Enhorabuena!</div>";
+    $("retryMissed").classList.add("hidden");
+  } else {
+    var html = "<ul class='miss-list'>";
+    misses.forEach(function(m){
+      html += "<li><span class='en'>"+m.it.en+"</span><span class='es'>"+m.it.answers.join(" / ")+
+        (m.given ? "<span class='you'>you: "+m.given.replace(/</g,"&lt;")+"</span>" : "")+"</span></li>";
+    });
+    w.innerHTML = html + "</ul>";
+    $("retryMissed").classList.remove("hidden");
+  }
+  refreshStart();
+}
+$("retryMissed").addEventListener("click", function(){ start(shuffle(misses.map(function(m){return m.it;}))); });
+$("again").addEventListener("click", function(){ $("end").classList.add("hidden"); $("start").classList.remove("hidden"); refreshStart(); });
+})();
+</script>
+</body>
+</html>
